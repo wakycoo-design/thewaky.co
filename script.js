@@ -226,3 +226,38 @@ document.documentElement.classList.add("js");
     targets.forEach(el => el.classList.add("in"));
   }
 })();
+
+
+// ---- Stack cards: dots for the phone slider (hidden on wider screens by CSS) ----
+
+(function () {
+  const track = document.querySelector(".stack-grid");
+  if (!track) return;
+
+  const cards = [...track.querySelectorAll(".stack-card")];
+  const dots = document.createElement("div");
+  dots.className = "stack-dots";
+
+  const buttons = cards.map((card, i) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.setAttribute("aria-label", `Show card ${i + 1} of ${cards.length}`);
+    dot.addEventListener("click", () => {
+      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      track.scrollTo({ left: card.offsetLeft - cards[0].offsetLeft, behavior: calm ? "auto" : "smooth" });
+    });
+    dots.appendChild(dot);
+    return dot;
+  });
+  track.after(dots);
+
+  const update = () => {
+    // The last card can't reach the left edge, so measure progress over the whole track
+    const max = track.scrollWidth - track.clientWidth;
+    const current = max > 0 ? Math.round((track.scrollLeft / max) * (cards.length - 1)) : 0;
+    buttons.forEach((b, i) => i === current ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
+  };
+  track.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();

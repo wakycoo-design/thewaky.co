@@ -3724,3 +3724,26 @@ footer.site{border-top:1px solid var(--hairline);background:transparent}
 @media (max-width:900px) and (min-width:641px){
   .cta-card{background-size:cover;background-position:28% center}
 }
+
+/* Phones: the stack cards are a swipe slider, so six tall cards don't make a long scroll.
+   The track runs to the screen edges and the next card peeks in to show there is more. */
+.stack-dots{display:none}
+@media (max-width:640px){
+  .stack-grid{
+    --edge:calc(16px + var(--gutter)); /* .wrap side margin + padding on phones */
+    display:flex;gap:12px;
+    margin-inline:calc(var(--edge)*-1);padding:4px var(--edge);
+    overflow-x:auto;overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;scroll-padding-inline:var(--edge);
+    scrollbar-width:none;
+  }
+  .stack-grid::-webkit-scrollbar{display:none}
+  .stack-card{flex:0 0 84%;scroll-snap-align:start;scroll-snap-stop:always}
+  /* no fade-in here: a card must already be visible when it is swiped into view */
+  .js .stack-card.reveal{opacity:1;transform:none;transition:none}
+
+  .stack-dots{display:flex;justify-content:center;margin-top:14px}
+  .stack-dots button{width:28px;height:32px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+  .stack-dots button::before{content:"";width:7px;height:7px;border-radius:4px;background:var(--forest);opacity:.22;transition:width .25s,opacity .25s}
+  .stack-dots button[aria-current]::before{width:20px;opacity:1}
+}
