@@ -3747,3 +3747,12 @@ footer.site{border-top:1px solid var(--hairline);background:transparent}
   .stack-dots button::before{content:"";width:7px;height:7px;border-radius:4px;background:var(--forest);opacity:.22;transition:width .25s,opacity .25s}
   .stack-dots button[aria-current]::before{width:20px;opacity:1}
 }
+
+/* Phones: the closing call to action is words only. The illustration was cropped and
+   pushed the message off the first screen; a soft wash keeps the card in the same family. */
+@media (max-width:640px){
+  .cta-card{background:radial-gradient(circle at 100% 0,rgba(220,199,122,.24),transparent 58%),linear-gradient(160deg,#F4F7EF,#E6EEE1)}
+  .cta-content{min-height:0;padding:44px 26px 36px;background:none}
+  .cta-bottom{margin-top:36px}
+  .cta-meta-arrow{display:none}
+}
